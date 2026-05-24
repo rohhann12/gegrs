@@ -3,7 +3,6 @@ use std::io::Write;
 use chrono::prelude::*;
 use rdev::{listen, Event, EventType};
 use active_win_pos_rs::get_active_window;
-// use std::fs;
 fn main() {
     println!("Listening for mouse movement...");
 
@@ -46,7 +45,6 @@ fn callback(event: Event) {
      match get_active_window() {
         Ok(window) => {
             println!("App: {}", window.app_name);
-            println!("Title: {}", window.title);
         }
         Err(err) => {
             println!("Error: {:?}", err);
