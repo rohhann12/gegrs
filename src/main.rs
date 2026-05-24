@@ -1,3 +1,6 @@
+use std::fs::OpenOptions;
+use std::io::Write;
+use chrono::prelude::*;
 use rdev::{listen, Event, EventType};
 // use std::fs;
 fn main() {
@@ -14,14 +17,17 @@ struct Data{
 }
 
 fn callback(event: Event) {
+    let mut file=OpenOptions::new().create(true).append(true).open("events.txt").expect("failed to open file");
     match event.event_type {
         EventType::MouseMove { x, y } => {
             let data = Data{x,y};
-            std::fs::write("events.txt", format!("{},{}", data.x, data.y)).ok();
+            let local: DateTime<Local> = Local::now();
+            writeln!(file, "At {} MouseMove -> x: {}, y: {}",local ,data.x, data.y).ok();
             println!("Mouse moved -> x: {}, y: {}", x, y);
         }
         EventType::KeyPress(x)=>{
-            std::fs::write("events.txt", format!("{:?}",x)).ok();
+            let local: DateTime<Local> = Local::now();
+            writeln!(file, "At {} KeyPress -> {:?}",local,x).ok();
             println!("Key Pressed,{:?}",x);
         }
         _ => {}
